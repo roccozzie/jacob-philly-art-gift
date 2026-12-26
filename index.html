@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>For Jacob - A Year at the Museum</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  button, a.btn, summary { min-height: 2.75rem; }
+  body { padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)); }
+  * { box-sizing: border-box; }
+  :root{
+    --bg:#f4f4f2;
+    --surface:#ffffff;
+    --surface-2:#eceae4;
+    --ink:#171a1e;
+    --muted:#5b6068;
+    --line:#ddd9cf;
+    --gold:#9a7b2d;
+    --gold-soft:#f3ecd9;
+    --navy:#1e2f4a;
+    --radius:20px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#111417;
+      --surface:#1a1e23;
+      --surface-2:#23282f;
+      --ink:#f0ede6;
+      --muted:#a8adb5;
+      --line:#333942;
+      --gold:#d4af5f;
+      --gold-soft:#2c2718;
+      --navy:#a9c0e0;
+    }
+  }
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} *{animation:none!important; transition:none!important} }
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Public Sans", system-ui, -apple-system, Segoe UI, sans-serif;
+    line-height:1.6; -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:760px; margin:0 auto; padding:28px 18px 56px}
+  .topline{
+    display:flex; justify-content:space-between; align-items:center; gap:12px;
+    font-size:.82rem; letter-spacing:.14em; text-transform:uppercase; font-weight:700; color:var(--muted);
+    margin-bottom:18px;
+  }
+  .topline .dot{width:7px;height:7px;border-radius:50%;background:var(--gold);display:inline-block;margin-right:8px;vertical-align:middle}
+  .card{
+    background:var(--surface); border:1px solid var(--line); border-radius:28px; overflow:hidden;
+    box-shadow:0 18px 50px rgba(0,0,0,.08);
+  }
+  .hero{position:relative; margin:0}
+  .hero img{width:100%; height:340px; object-fit:cover; display:block}
+  @media (max-width:560px){ .hero img{height:250px} }
+  .hero figcaption{
+    position:absolute; left:14px; bottom:12px;
+    background:rgba(10,12,14,.72); color:#fff; backdrop-filter:blur(6px);
+    font-size:.78rem; padding:6px 10px; border-radius:999px;
+  }
+  .body{padding:30px 28px 28px}
+  @media (max-width:560px){ .body{padding:24px 20px 22px} }
+  .for{font-size:.85rem; font-weight:700; letter-spacing:.16em; text-transform:uppercase; color:var(--gold); margin:0 0 8px}
+  h1{
+    font-family:"Cormorant Garamond", Georgia, serif;
+    font-size:clamp(2.4rem, 6vw, 3.6rem); line-height:.95; font-weight:700; margin:0 0 14px; letter-spacing:-.01em;
+  }
+  h1 em{font-style:italic; font-weight:500}
+  .lead{font-size:1.08rem; color:var(--muted); margin:0 0 22px; max-width:56ch}
+  .lead strong{color:var(--ink)}
+  .gift-box{
+    background:var(--gold-soft); border:1px solid var(--line); border-radius:var(--radius);
+    padding:18px 18px 16px; margin:22px 0;
+  }
+  .gift-box h2{font-size:.82rem; letter-spacing:.14em; text-transform:uppercase; margin:0 0 10px; color:var(--ink)}
+  .gift-line{display:flex; justify-content:space-between; gap:16px; padding:10px 0; border-top:1px solid var(--line)}
+  .gift-line:first-of-type{border-top:0; padding-top:2px}
+  .gift-line b{font-size:.98rem}
+  .gift-line span{color:var(--muted); font-size:.92rem; text-align:right}
+  .reveal-btn{
+    width:100%; border:0; cursor:pointer; border-radius:999px;
+    background:var(--ink); color:var(--bg); font:inherit; font-weight:700; font-size:1rem;
+    padding:14px 18px; display:flex; align-items:center; justify-content:center; gap:10px;
+  }
+  .reveal-btn:focus-visible, a:focus-visible{outline:3px solid var(--gold); outline-offset:3px}
+  .details{display:none; margin-top:8px}
+  .details.open{display:block; animation:fade .45s ease both}
+  @keyframes fade{from{opacity:0; transform:translateY(6px)} to{opacity:1; transform:none}}
+  .grid{display:grid; grid-template-columns:1fr 1fr; gap:14px; margin:18px 0}
+  @media (max-width:560px){ .grid{grid-template-columns:1fr} }
+  .tile{background:var(--surface-2); border-radius:16px; padding:16px}
+  .tile h3{margin:0 0 6px; font-size:.98rem}
+  .tile p{margin:0; color:var(--muted); font-size:.94rem}
+  .quote{
+    font-family:"Cormorant Garamond", Georgia, serif; font-size:1.55rem; line-height:1.25; font-style:italic;
+    margin:24px 0 6px; color:var(--ink);
+  }
+  .quote-src{color:var(--muted); font-size:.88rem; margin:0 0 20px}
+  .note{
+    border-top:1px solid var(--line); padding-top:18px; margin-top:22px; color:var(--muted); font-size:.97rem;
+  }
+  .note strong{color:var(--ink)}
+  .sign{font-family:"Cormorant Garamond", Georgia, serif; font-size:1.4rem; color:var(--ink); margin-top:10px}
+  .actions{display:flex; flex-wrap:wrap; gap:10px; margin-top:22px}
+  a.btn{
+    display:inline-flex; align-items:center; justify-content:center; gap:8px;
+    text-decoration:none; font-weight:700; border-radius:999px; padding:11px 18px; font-size:.96rem;
+  }
+  a.btn.primary{background:var(--navy); color:#fff}
+  @media (prefers-color-scheme: dark){ a.btn.primary{background:#d4af5f; color:#171a1e} }
+  a.btn.secondary{background:transparent; color:var(--ink); border:1px solid var(--line)}
+  .foot{ text-align:center; color:var(--muted); font-size:.85rem; margin-top:20px}
+  .confetti{position:fixed; inset:0; pointer-events:none; overflow:hidden; z-index:5}
+  .confetti i{position:absolute; top:-12px; width:8px; height:12px; border-radius:2px; opacity:0; animation:fall 1.6s ease forwards}
+  @keyframes fall{0%{opacity:1; transform:translateY(0) rotate(0)}100%{opacity:0; transform:translateY(105vh) rotate(540deg)}}
+</style>
+</head>
+<body>
+<div class="confetti" id="confetti" aria-hidden="true"></div>
+<main class="wrap">
+  <div class="topline"><span><span class="dot"></span>A gift for you</span><span>Merry Christmas</span></div>
+
+  <article class="card">
+    <figure class="hero">
+      <img src="museum.jpg" alt="The Philadelphia Museum of Art and its famous front steps on a sunny day" />
+      <figcaption>Philadelphia Museum of Art</figcaption>
+    </figure>
+
+    <div class="body">
+      <p class="for">For Jacob</p>
+      <h1>You&rsquo;re a <em>Young Friend</em> now.</h1>
+      <p class="lead">I got you a <strong>Philadelphia Museum of Art membership, plus the Young Friends add-on</strong>. Seemed like a good fit for your first year in Philly - somewhere worth going back to, and an easy way to meet people.</p>
+
+      <div class="gift-box" aria-label="What is included">
+        <h2>Your gift</h2>
+        <div class="gift-line"><b>Museum Membership</b><span>Philadelphia Museum of Art</span></div>
+        <div class="gift-line"><b>+ Young Friends</b><span>Add-on - $50/year</span></div>
+        <div class="gift-line"><b>For</b><span>Jacob - Queen Village, Philadelphia</span></div>
+      </div>
+
+      <button class="reveal-btn" id="openBtn" aria-expanded="false" aria-controls="details">
+        <span>🎁</span><span id="openLabel">Open your gift</span>
+      </button>
+
+      <section class="details" id="details">
+        <p class="quote">&ldquo;Where Young Philly comes together.&rdquo;</p>
+        <p class="quote-src">That&rsquo;s the museum&rsquo;s own description of Young Friends.</p>
+
+        <div class="grid">
+          <div class="tile">
+            <h3>Go whenever</h3>
+            <p>Free admission all year. Go for a big exhibition, or just stop in for an hour on a Saturday.</p>
+          </div>
+          <div class="tile">
+            <h3>Meet people</h3>
+            <p>Young Friends is the museum&rsquo;s group for younger members. It&rsquo;s a straightforward way to meet people in a new city.</p>
+          </div>
+          <div class="tile">
+            <h3>The events</h3>
+            <p>They run events with artists, curators, and museum staff - stuff you don&rsquo;t get with regular admission.</p>
+          </div>
+          <div class="tile">
+            <h3>Close by</h3>
+            <p>It&rsquo;s an easy trip from Queen Village, and a good reason to get out and learn the city.</p>
+          </div>
+        </div>
+
+        <div class="actions">
+          <a class="btn primary" href="https://www.philamuseum.org/friends-groups/young-friends" target="_blank" rel="noopener">Young Friends page</a>
+          <a class="btn secondary" href="https://www.philamuseum.org/" target="_blank" rel="noopener">Museum website</a>
+        </div>
+
+        <div class="note">
+          <p style="margin:0">Welcome to Philly, Jacob. I&rsquo;ll get you signed up right after Christmas - Young Friends can&rsquo;t go on a gift voucher, so there&rsquo;s nothing you need to do. The Rocky run up the steps is up to you.</p>
+          <p class="sign">Merry Christmas. Love, Mike</p>
+        </div>
+      </section>
+    </div>
+  </article>
+
+  <p class="foot">Details and the events calendar are on the museum&rsquo;s site, linked above.</p>
+</main>
+
+<script>
+  var btn = document.getElementById('openBtn');
+  var details = document.getElementById('details');
+  var label = document.getElementById('openLabel');
+  var confettiBox = document.getElementById('confetti');
+  var opened = false;
+  function burst(){
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var colors = ['#9a7b2d','#1e2f4a','#c0392b','#2e7d6b','#d4af5f'];
+    for (var i=0;i<36;i++){
+      var p = document.createElement('i');
+      p.style.left = (Math.random()*100) + '%';
+      p.style.background = colors[i % colors.length];
+      p.style.animationDelay = (Math.random()*0.35) + 's';
+      p.style.transform = 'rotate(' + (Math.random()*180) + 'deg)';
+      confettiBox.appendChild(p);
+      (function(el){ setTimeout(function(){ el.remove(); }, 2200); })(p);
+    }
+  }
+  btn.addEventListener('click', function(){
+    opened = !opened;
+    details.classList.toggle('open', opened);
+    btn.setAttribute('aria-expanded', opened ? 'true' : 'false');
+    label.textContent = opened ? 'Close' : 'Open your gift';
+    if (opened){ burst(); details.scrollIntoView({behavior:'smooth', block:'nearest'}); }
+  });
+</script>
+</body>
+</html>
